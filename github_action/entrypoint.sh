@@ -5,7 +5,9 @@ set -e
 cd /home/runner/actions-runner
 
 REPO_URL=https://github.com/smeeton1/qcempy
-RUNNER_TOKEN="./token"
+while IFS= read -r line; do
+    RUNNER_TOKEN=$line
+done < "token"
 
 if [ ! -f .runner ]; then
 
